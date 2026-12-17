@@ -64,3 +64,59 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+.field {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 25%, transparent);
+  background: var(--color-white);
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  color: var(--color-ink);
+}
+
+.field:focus {
+  border-color: var(--color-vine);
+  outline: 2px solid var(--color-vine);
+  outline-offset: 1px;
+}
+
+.prose-pepperneo p,
+.prose-pepperneo li {
+  max-width: 65ch;
+}
+
+.prose-pepperneo ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.prose-pepperneo ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+
+.prose-pepperneo table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.prose-pepperneo th,
+.prose-pepperneo td {
+  border-bottom: 1px solid var(--color-mist);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose-pepperneo th {
+  font-weight: 600;
+  background: var(--color-mist);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
