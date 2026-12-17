@@ -28,13 +28,18 @@ export function getPageByPath(path: string): PageDefinition | undefined {
 }
 
 /**
- * A page is published when every `requires` fact is verified
+ * A page is published when it is Phase 1, every `requires` fact is verified,
  * and, if `requiresAny` is non-empty, at least one of those facts is verified.
+ * Phase 2 (guides) stays unpublished until a later step intentionally launches them.
  */
 export function isPagePublished(
   page: PageDefinition,
   factGetter: (key: FactKey | string) => string | null = getFact,
 ): boolean {
+  if (page.phase !== 1) {
+    return false;
+  }
+
   if (page.requires.length > 0) {
     const allRequired = page.requires.every(
       (key) => factGetter(key) !== null,
