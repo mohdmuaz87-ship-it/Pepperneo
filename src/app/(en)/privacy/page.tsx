@@ -22,6 +22,7 @@ export default function PrivacyPage() {
 
   return (
     <PageShell
+      path={PATH}
       h1={page.h1}
       intro="How Pepperneo collects, uses and protects the details you send us."
       crumbs={crumbsFor(PATH)}

@@ -14,6 +14,7 @@ export default function OemSkincarePage() {
 
   return (
     <PageShell
+      path={PATH}
       h1={page.h1}
       intro="Looking for a cosmetic manufacturer in Malaysia? Pepperneo manages your skincare or personal care product from first brief to finished stock, and our manufacturing partner makes it. You deal with one contact throughout."
       crumbs={crumbsFor(PATH)}

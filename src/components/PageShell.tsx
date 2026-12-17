@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
+import { StructuredData } from "./StructuredData";
 
 type PageShellProps = {
+  path: string;
   h1: string;
   intro?: string;
   crumbs?: Crumb[];
@@ -10,6 +12,7 @@ type PageShellProps = {
 };
 
 export function PageShell({
+  path,
   h1,
   intro,
   crumbs = [],
@@ -18,6 +21,7 @@ export function PageShell({
 }: PageShellProps) {
   return (
     <article lang={lang} className="mx-auto max-w-6xl px-4 py-12 lg:px-6 lg:py-16">
+      <StructuredData path={path} />
       {crumbs.length > 0 ? <Breadcrumbs items={crumbs} /> : null}
       <header className="mb-10 max-w-[65ch]">
         <h1 className="font-heading text-3xl text-ink lg:text-4xl">{h1}</h1>

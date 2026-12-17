@@ -14,6 +14,7 @@ export default function HowItWorksPage() {
 
   return (
     <PageShell
+      path={PATH}
       h1={page.h1}
       intro="Five steps, one contact, and no production until you approve the sample."
       crumbs={crumbsFor(PATH)}

@@ -3,6 +3,7 @@ import { getBrandName } from "@/lib/facts";
 import { getHeaderNav, getWhatsAppHref } from "@/lib/navigation";
 import type { PageLang } from "@/lib/pages";
 import { RipeningLine } from "./RipeningLine";
+import { WhatsAppLink } from "./WhatsAppLink";
 
 type HeaderProps = {
   lang?: PageLang;
@@ -108,14 +109,14 @@ export function Header({ lang = "en" }: HeaderProps) {
           </Link>
         ) : null}
         {whatsappHref ? (
-          <a
+          <WhatsAppLink
             href={whatsappHref}
+            lang={lang}
+            pagePath={lang === "ms" ? "/ms/kilang-oem" : "/"}
             className="flex flex-1 items-center justify-center bg-ink py-3 text-base font-semibold text-white no-underline"
-            rel="noopener noreferrer"
-            target="_blank"
           >
             WhatsApp
-          </a>
+          </WhatsAppLink>
         ) : null}
       </div>
     </header>

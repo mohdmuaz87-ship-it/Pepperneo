@@ -13,7 +13,7 @@ export default function HomePage() {
   const page = requirePage(PATH);
 
   return (
-    <PageShell h1={page.h1} intro="Pepperneo develops balms, personal care and pepper products for brands that want a real ingredient story. You bring the brand. We handle the product with our manufacturing partner.">
+    <PageShell path={PATH} h1={page.h1} intro="Pepperneo develops balms, personal care and pepper products for brands that want a real ingredient story. You bring the brand. We handle the product with our manufacturing partner.">
       <div className="flex flex-wrap gap-3">
         <CtaLink sourcePath={PATH} label="Request a quote" />
         <CtaLink

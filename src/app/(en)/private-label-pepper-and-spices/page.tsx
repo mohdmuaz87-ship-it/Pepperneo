@@ -14,6 +14,7 @@ export default function PrivateLabelPepperPage() {
 
   return (
     <PageShell
+      path={PATH}
       h1={page.h1}
       intro="Sell pepper under your own brand, packed for shops, restaurants or gifts."
       crumbs={crumbsFor(PATH)}

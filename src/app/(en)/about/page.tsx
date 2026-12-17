@@ -13,6 +13,7 @@ export default function AboutPage() {
 
   return (
     <PageShell
+      path={PATH}
       h1={page.h1}
       intro="Pepperneo is a Malaysian private label company built around one ingredient: pepper."
       crumbs={crumbsFor(PATH)}

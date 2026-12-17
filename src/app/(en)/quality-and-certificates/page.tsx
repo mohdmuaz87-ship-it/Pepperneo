@@ -15,6 +15,7 @@ export default function QualityPage() {
 
   return (
     <PageShell
+      path={PATH}
       h1={page.h1}
       intro="The certificates below belong to our manufacturing partner. Each covers certain products and sites, so ask us which ones apply to yours."
       crumbs={crumbsFor(PATH)}

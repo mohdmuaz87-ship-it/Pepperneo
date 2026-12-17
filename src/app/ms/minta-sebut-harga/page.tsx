@@ -12,6 +12,7 @@ export default function MintaSebutHargaPage() {
 
   return (
     <PageShell
+      path={PATH}
       h1={page.h1}
       intro="Beritahu kami produk yang anda mahu hasilkan. Kami akan semak dan balas dengan cadangan seterusnya."
       crumbs={crumbsForMs(PATH)}

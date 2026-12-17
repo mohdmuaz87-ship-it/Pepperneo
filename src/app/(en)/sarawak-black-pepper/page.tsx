@@ -16,6 +16,7 @@ export default function SarawakBlackPepperPage() {
 
   return (
     <PageShell
+      path={PATH}
       h1={page.h1}
       intro="Black pepper grown in Sarawak, on the island of Borneo. Available in bulk or packed for your brand."
       crumbs={crumbsFor(PATH)}
