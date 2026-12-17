@@ -13,41 +13,46 @@ export function Header({ lang = "en" }: HeaderProps) {
   const brand = getBrandName();
   const nav = getHeaderNav(lang);
   const whatsappHref = getWhatsAppHref();
+  const homeHref = lang === "ms" ? "/ms/kilang-oem" : "/";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-mist bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 lg:px-6">
+    <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 lg:px-6">
         <Link
-          href={lang === "ms" ? "/ms/kilang-oem" : "/"}
-          className="group flex shrink-0 items-center gap-2 text-ink no-underline"
+          href={homeHref}
+          className="group flex shrink-0 items-center gap-2.5 text-ink no-underline"
         >
           <RipeningLine size="sm" />
-          <span className="font-heading text-xl font-semibold tracking-tight">
+          <span className="font-heading text-xl font-semibold tracking-tight transition-colors group-hover:text-vine">
             {brand}
           </span>
         </Link>
 
         <nav
-          className="hidden items-center gap-5 lg:flex"
+          className="hidden items-center gap-1 xl:flex"
           aria-label={lang === "ms" ? "Navigasi utama" : "Main"}
         >
           {nav.groups.map((group) => (
             <div key={group.label} className="relative group/menu">
-              <span className="cursor-default text-base font-semibold text-ink">
+              <button
+                type="button"
+                className="cursor-default px-3 py-2 text-base font-semibold text-ink"
+                aria-haspopup="true"
+              >
                 {group.label}
-              </span>
-              <ul className="invisible absolute left-0 top-full z-50 min-w-48 bg-white py-2 opacity-0 shadow-md transition group-hover/menu:visible group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:opacity-100">
+              </button>
+              <ul className="invisible absolute left-0 top-full z-50 min-w-52 border border-ink/10 bg-white py-2 opacity-0 shadow-[0_12px_32px_-16px_rgba(23,33,27,0.45)] transition group-hover/menu:visible group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:opacity-100">
                 {group.items.map((item) => (
                   <li key={item.label}>
                     {item.href ? (
                       <Link
                         href={item.href}
-                        className="block px-4 py-2 text-base text-ink no-underline hover:bg-mist"
+                        className="block px-4 py-2.5 text-base text-ink no-underline hover:bg-mist hover:text-vine"
                       >
                         {item.label}
                       </Link>
                     ) : (
-                      <span className="block px-4 py-2 text-base text-ink/60">
+                      <span className="block px-4 py-2.5 text-base text-ink/55">
                         {item.label}
                       </span>
                     )}
@@ -62,12 +67,12 @@ export function Header({ lang = "en" }: HeaderProps) {
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-base font-semibold text-ink no-underline hover:text-vine"
+                className="px-3 py-2 text-base font-semibold text-ink no-underline hover:text-vine"
               >
                 {link.label}
               </Link>
             ) : (
-              <span key={link.label} className="text-base text-ink/60">
+              <span key={link.label} className="px-3 py-2 text-base text-ink/55">
                 {link.label}
               </span>
             ),
@@ -76,7 +81,7 @@ export function Header({ lang = "en" }: HeaderProps) {
           {nav.languageSwitch?.href ? (
             <Link
               href={nav.languageSwitch.href}
-              className="text-base text-ink no-underline hover:text-vine"
+              className="ml-1 px-3 py-2 text-base text-ink/80 no-underline hover:text-vine"
               hrefLang={lang === "ms" ? "en" : "ms"}
             >
               {nav.languageSwitch.label}
@@ -85,39 +90,25 @@ export function Header({ lang = "en" }: HeaderProps) {
         </nav>
 
         <div className="flex items-center gap-2">
+          {whatsappHref ? (
+            <WhatsAppLink
+              href={whatsappHref}
+              lang={lang}
+              pagePath={homeHref}
+              className="hidden items-center justify-center border border-ink/15 px-3 py-2 text-sm font-semibold text-ink no-underline hover:border-vine hover:text-vine lg:inline-flex"
+            >
+              WhatsApp
+            </WhatsAppLink>
+          ) : null}
           {nav.quote.href ? (
             <Link
               href={nav.quote.href}
-              className="inline-flex items-center justify-center bg-vine px-4 py-2 text-base font-semibold text-white no-underline hover:bg-ink"
+              className="btn-primary !px-4 !py-2.5 text-base"
             >
               {nav.quote.label}
             </Link>
           ) : null}
         </div>
-      </div>
-
-      {/* Mobile bottom bar: Quote + WhatsApp (WhatsApp only when verified) */}
-      <div className="fixed inset-x-0 bottom-0 z-40 flex border-t border-mist bg-white lg:hidden">
-        {nav.quote.href ? (
-          <Link
-            href={nav.quote.href}
-            className={`flex flex-1 items-center justify-center bg-vine py-3 text-base font-semibold text-white no-underline ${
-              whatsappHref ? "" : ""
-            }`}
-          >
-            {nav.quote.label}
-          </Link>
-        ) : null}
-        {whatsappHref ? (
-          <WhatsAppLink
-            href={whatsappHref}
-            lang={lang}
-            pagePath={lang === "ms" ? "/ms/kilang-oem" : "/"}
-            className="flex flex-1 items-center justify-center bg-ink py-3 text-base font-semibold text-white no-underline"
-          >
-            WhatsApp
-          </WhatsAppLink>
-        ) : null}
       </div>
     </header>
   );

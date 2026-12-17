@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /**
  * Loads GA only after consent.
- * Consent is not implemented as a banner yet (privacy pages are gated).
+ * Consent is not implemented as a banner yet (privacy pages are draft placeholders).
  * This component wires the loader so Step 5 / launch can flip consent on.
  * Until then, events stay no-ops (trackEvent checks __pepperneoAnalyticsConsent).
  */

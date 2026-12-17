@@ -1,6 +1,7 @@
 import { crumbsFor } from "@/components/Breadcrumbs";
 import { CtaLink } from "@/components/CtaLink";
 import { PageShell, Section } from "@/components/PageShell";
+import { RipeningLine } from "@/components/RipeningLine";
 import { SmartLink } from "@/components/SmartLink";
 import { IfFacts } from "@/lib/facts-ui";
 import { assertPagePublished } from "@/lib/publish";
@@ -21,9 +22,12 @@ export default function SarawakWhitePepperPage() {
       intro="White pepper from Sarawak, Malaysia, supplied in bulk or packed under your own brand."
       crumbs={crumbsFor(PATH)}
     >
-      <CtaLink sourcePath={PATH} label="Request a specification and price" />
+      <div className="flex flex-wrap items-center gap-4">
+        <CtaLink sourcePath={PATH} label="Request a specification and price" />
+        <RipeningLine size="md" activeIndex={3} />
+      </div>
 
-      <Section title="What makes it different">
+      <Section title="What makes it different" band>
         <p>
           White pepper is made from ripe berries. The outer skin is softened in
           water and removed, then the seed is dried. The result is pale,
@@ -87,7 +91,9 @@ export default function SarawakWhitePepperPage() {
         .
       </p>
 
-      <CtaLink sourcePath={PATH} label="Request a specification and price" />
+      <div className="pt-2">
+        <CtaLink sourcePath={PATH} label="Request a specification and price" />
+      </div>
     </PageShell>
   );
 }

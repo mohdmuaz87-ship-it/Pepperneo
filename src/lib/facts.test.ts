@@ -61,12 +61,16 @@ describe("getFact against content/facts.json", () => {
     expect(loadFacts().brand.name).toBe("Pepperneo");
   });
 
-  it("returns null for every currently unverified business fact", () => {
-    const facts = loadFacts().facts;
-    for (const key of Object.keys(facts)) {
-      expect(getFact(key)).toBeNull();
-      expect(isFactVerified(key)).toBe(false);
-    }
+  it("exposes only owner-cleared chrome and GI facts as verified", () => {
+    expect(getFact("sales_email")).toBe("pepperneo@gmail.com");
+    expect(getFact("office_address")).toContain("Dengkil");
+    expect(getFact("whatsapp_number")).toBe("+60176048406");
+    expect(getFact("legal_entity")).toContain("working name");
+    expect(getFact("gi_name_use")).toContain("geographic origin");
+    expect(getFact("registration_no")).toBeNull();
+    expect(getFact("black_pepper_supplied")).toBeNull();
+    expect(getFact("gmp_cosmetic")).toBeNull();
+    expect(isFactVerified("halal")).toBe(false);
   });
 
   it("returns null for unknown keys", () => {
@@ -90,7 +94,10 @@ describe("isPagePublished", () => {
 
   it("gates Sarawak white pepper on gi_name_use", () => {
     const page = getPageByPath("/sarawak-white-pepper")!;
-    expect(isPagePublished(page)).toBe(false);
+    expect(isPagePublished(page)).toBe(true);
+    expect(
+      isPagePublished(page, () => null),
+    ).toBe(false);
     expect(
       isPagePublished(page, (key) =>
         key === "gi_name_use" ? "approved wording" : null,
@@ -125,8 +132,9 @@ describe("isPagePublished", () => {
   });
 
   it("gates privacy and terms on legal_entity", () => {
-    expect(isPagePublished(getPageByPath("/privacy")!)).toBe(false);
-    expect(isPagePublished(getPageByPath("/terms")!)).toBe(false);
+    expect(isPagePublished(getPageByPath("/privacy")!)).toBe(true);
+    expect(isPagePublished(getPageByPath("/terms")!)).toBe(true);
+    expect(isPagePublished(getPageByPath("/privacy")!, () => null)).toBe(false);
     const withLegal = (key: string) =>
       key === "legal_entity" ? "Pepperneo Sdn Bhd" : null;
     expect(isPagePublished(getPageByPath("/privacy")!, withLegal)).toBe(true);
@@ -138,14 +146,16 @@ describe("isPagePublished", () => {
     const paths = published.map((p) => p.path);
     expect(paths).toContain("/");
     expect(paths).toContain("/request-a-quote");
-    expect(paths).not.toContain("/sarawak-white-pepper");
+    expect(paths).toContain("/sarawak-white-pepper");
+    expect(paths).toContain("/privacy");
+    expect(paths).toContain("/terms");
     expect(paths).not.toContain("/quality-and-certificates");
-    expect(paths).not.toContain("/privacy");
+    expect(paths).not.toContain("/sarawak-black-pepper");
   });
 });
 
 describe("navigation chrome", () => {
-  it("builds English header without gated or Export items", () => {
+  it("builds English header without Export or still-gated items", () => {
     const nav = getHeaderNav("en");
     const flatLabels = [
       ...nav.groups.flatMap((g) => g.items.map((i) => i.label)),
@@ -153,10 +163,11 @@ describe("navigation chrome", () => {
     ];
     expect(flatLabels).toContain("OEM skincare");
     expect(flatLabels).toContain("How it works");
+    expect(flatLabels).toContain("White pepper");
     expect(flatLabels).not.toContain("Export");
-    expect(flatLabels).not.toContain("White pepper");
+    expect(flatLabels).not.toContain("Black pepper");
     expect(flatLabels).not.toContain("Quality");
-    expect(nav.groups.find((g) => g.label === "Sarawak pepper")).toBeUndefined();
+    expect(nav.groups.find((g) => g.label === "Sarawak pepper")).toBeDefined();
     expect(nav.quote.href).toBe("/request-a-quote");
   });
 
@@ -166,11 +177,15 @@ describe("navigation chrome", () => {
     expect(exportLink?.href).toBe("/export");
     const guides = footer.links.find((l) => l.label === "Guides");
     expect(guides?.href).toBeNull();
-    expect(footer.links.find((l) => l.label === "Privacy")).toBeUndefined();
+    expect(footer.links.find((l) => l.label === "Privacy")?.href).toBe(
+      "/privacy",
+    );
+    expect(footer.company.email).toBe("pepperneo@gmail.com");
+    expect(footer.company.whatsapp).toBe("+60176048406");
   });
 
-  it("hides WhatsApp until the number is verified", () => {
-    expect(getWhatsAppHref()).toBeNull();
+  it("exposes WhatsApp when the number is verified", () => {
+    expect(getWhatsAppHref()).toBe("https://wa.me/60176048406");
   });
 
   it("uses short Malay header links", () => {
