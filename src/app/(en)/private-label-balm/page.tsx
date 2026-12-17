@@ -14,6 +14,7 @@ export default function PrivateLabelBalmPage() {
 
   return (
     <PageShell
+      path={PATH}
       h1={page.h1}
       intro="Put your brand on a balm with a story people remember: pepper from Sarawak, blended with honey."
       crumbs={crumbsFor(PATH)}

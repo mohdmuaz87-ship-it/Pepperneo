@@ -1,16 +1,28 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+import { trackQuoteStart, trackQuoteSubmit } from "@/lib/analytics";
 
 /**
  * Static quote form markup for Step 2.
  * Step 3 wires validation, Supabase insert, Make webhook, and spam controls.
+ * Step 4: quote_start on first field change; quote_submit after server save
+ * (exported helper below for the wired form to call).
  */
 
 type QuoteFormShellProps = {
   lang?: "en" | "ms";
   sourcePath?: string;
 };
+
+/** Call from the live form after the server confirms the lead is saved. */
+export function fireQuoteSubmit(params: {
+  page_path: string;
+  product: string | null;
+  language: "en" | "ms";
+}): void {
+  trackQuoteSubmit(params);
+}
 
 const PRODUCTS_EN = [
   { value: "balm", label: "Balm" },
@@ -61,6 +73,19 @@ export function QuoteFormShell({
   const isMs = lang === "ms";
   const products = isMs ? PRODUCTS_MS : PRODUCTS_EN;
   const stages = isMs ? STAGES_MS : STAGES_EN;
+  const startedRef = useRef(false);
+
+  function onFirstChange() {
+    if (startedRef.current) {
+      return;
+    }
+    startedRef.current = true;
+    trackQuoteStart({
+      page_path: sourcePath,
+      product: null,
+      language: lang,
+    });
+  }
 
   const labels = isMs
     ? {
@@ -103,6 +128,7 @@ export function QuoteFormShell({
       data-quote-form={lang}
       data-source-page={sourcePath}
       // TODO(Step 3): replace with server action; keep field names stable
+      onChange={onFirstChange}
       onSubmit={(event) => {
         event.preventDefault();
       }}

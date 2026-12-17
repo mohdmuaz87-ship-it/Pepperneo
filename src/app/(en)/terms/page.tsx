@@ -19,6 +19,7 @@ export default function TermsPage() {
 
   return (
     <PageShell
+      path={PATH}
       h1={page.h1}
       intro="Terms for using the Pepperneo website."
       crumbs={crumbsFor(PATH)}

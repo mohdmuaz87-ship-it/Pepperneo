@@ -16,6 +16,7 @@ export default function SarawakWhitePepperPage() {
 
   return (
     <PageShell
+      path={PATH}
       h1={page.h1}
       intro="White pepper from Sarawak, Malaysia, supplied in bulk or packed under your own brand."
       crumbs={crumbsFor(PATH)}

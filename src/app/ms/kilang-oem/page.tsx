@@ -12,6 +12,7 @@ export default function KilangOemPage() {
 
   return (
     <PageShell
+      path={PATH}
       h1={page.h1}
       intro="Nak keluarkan produk jenama sendiri? Pepperneo bantu anda dari idea hingga produk siap. Rakan pengilang kami yang membuat produk, dan anda berurusan dengan satu pihak sahaja."
       lang="ms"

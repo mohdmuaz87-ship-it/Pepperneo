@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getPageByPath, type PageDefinition } from "./pages";
+import { robotsForPage } from "./seo";
 
 const FALLBACK_SITE_URL = "https://pepperneo.com";
 
@@ -31,9 +32,7 @@ export function buildPageMetadata(path: string): Metadata {
   }
 
   const canonical = canonicalFor(path);
-  const robots = page.index
-    ? undefined
-    : { index: false as const, follow: false as const };
+  const robots = robotsForPage(page);
 
   const metadata: Metadata = {
     title: { absolute: page.title },
@@ -41,11 +40,7 @@ export function buildPageMetadata(path: string): Metadata {
     alternates: {
       canonical,
     },
-    robots: robots ?? {
-      // SITE_INDEXABLE stays false until launch (Step 4 may refine headers)
-      index: false,
-      follow: false,
-    },
+    robots,
   };
 
   // hreflang only for true quote-form translation pair

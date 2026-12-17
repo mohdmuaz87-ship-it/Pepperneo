@@ -13,6 +13,7 @@ export default function RequestQuotePage() {
 
   return (
     <PageShell
+      path={PATH}
       h1={page.h1}
       intro="Tell us what you want to make. The more we know about the market and quantity, the more useful our reply will be."
       crumbs={crumbsFor(PATH)}

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { ConsentAnalytics } from "@/components/ConsentAnalytics";
 import { getBrandName } from "@/lib/facts";
+import { isSiteIndexable } from "@/lib/indexable";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -19,6 +21,8 @@ const instrument = Instrument_Sans({
 
 const brand = getBrandName();
 
+const siteIndexable = isSiteIndexable();
+
 export const metadata: Metadata = {
   title: {
     default: brand,
@@ -26,10 +30,10 @@ export const metadata: Metadata = {
   },
   description:
     "Private label balms, personal care and pepper products. Send a brief and ask for a sample.",
-  robots: {
-    index: false,
-    follow: false,
-  },
+  // SITE_INDEXABLE stays false until launch checklist is cleared.
+  robots: siteIndexable
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
 };
 
 export default function RootLayout({
@@ -43,6 +47,7 @@ export default function RootLayout({
       className={`${bricolage.variable} ${instrument.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-white font-body text-ink antialiased">
+        <ConsentAnalytics />
         {children}
       </body>
     </html>
