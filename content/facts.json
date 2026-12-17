@@ -1,0 +1,249 @@
+{
+  "_readme": "Set verified to true only after seeing proof. Write value as the exact wording to publish. Never enter the factory name here. evidence should describe the proof without naming the factory.",
+  "brand": {
+    "name": "Pepperneo",
+    "status": "working name, not yet cleared"
+  },
+  "facts": {
+    "legal_entity": {
+      "label": "Legal company name",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Owner"
+    },
+    "registration_no": {
+      "label": "SSM registration number",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Owner"
+    },
+    "office_address": {
+      "label": "Business address",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Owner"
+    },
+    "whatsapp_number": {
+      "label": "Business WhatsApp number",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Owner"
+    },
+    "sales_email": {
+      "label": "Sales email",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Owner"
+    },
+    "reply_time": {
+      "label": "Reply time we can keep",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Owner"
+    },
+    "founder_story": {
+      "label": "True founder story, 60-100 words",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Owner"
+    },
+    "gi_name_use": {
+      "label": "Approved way to use the Sarawak Pepper name",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Malaysian Pepper Board"
+    },
+    "personal_care_range": {
+      "label": "Personal care products available",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Products and capacity"
+    },
+    "balm_packaging": {
+      "label": "Balm sizes and containers",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Products and capacity"
+    },
+    "moq_balm": {
+      "label": "Minimum order, balm",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Products and capacity"
+    },
+    "moq_skincare": {
+      "label": "Minimum order, skincare",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Products and capacity"
+    },
+    "moq_pepper_kg": {
+      "label": "Minimum order, pepper",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Products and capacity"
+    },
+    "sample_time": {
+      "label": "Sample time",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Products and capacity"
+    },
+    "lead_time_production": {
+      "label": "Production time",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Products and capacity"
+    },
+    "black_pepper_supplied": {
+      "label": "Black pepper can be supplied",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Products and capacity"
+    },
+    "spice_range": {
+      "label": "Other spices available",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Products and capacity"
+    },
+    "pepper_origin_trace": {
+      "label": "Proof of pepper origin by batch",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Products and capacity"
+    },
+    "sample_cost": {
+      "label": "Sample cost",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Commercial terms"
+    },
+    "gmp_cosmetic": {
+      "label": "Cosmetic GMP: wording and scope",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Certificates"
+    },
+    "gmp_food": {
+      "label": "Food GMP: wording and scope",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Certificates"
+    },
+    "halal": {
+      "label": "Halal: issuing body and scope",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Certificates"
+    },
+    "haccp": {
+      "label": "HACCP: wording and scope",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Certificates"
+    },
+    "npra_support": {
+      "label": "Help offered with NPRA notification",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Certificates"
+    },
+    "batch_testing": {
+      "label": "Batch tests and reports",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Certificates"
+    },
+    "white_pepper_spec": {
+      "label": "White pepper specification",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Files and samples"
+    },
+    "black_pepper_spec": {
+      "label": "Black pepper specification",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Files and samples"
+    },
+    "export_history": {
+      "label": "Approved export sentence",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Export experience"
+    },
+    "export_documents": {
+      "label": "Export documents available",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Export experience"
+    },
+    "incoterms": {
+      "label": "Shipping terms offered",
+      "value": null,
+      "verified": false,
+      "evidence": null,
+      "checkedOn": null,
+      "source": "Factory questionnaire: Export experience"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink: #17211b;
+  --color-vine: #1f5a3c;
+  --color-berry: #b3261e;
+  --color-honey: #e0a21b;
+  --color-mist: #eef2ee;
+  --color-white: #ffffff;
+
+  --ripening-green: #1f5a3c;
+  --ripening-red: #b3261e;
+  --ripening-black: #17211b;
+  --ripening-white: #ffffff;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-vine: var(--color-vine);
+  --color-berry: var(--color-berry);
+  --color-honey: var(--color-honey);
+  --color-mist: var(--color-mist);
+  --color-white: var(--color-white);
+  --font-heading: var(--font-bricolage);
+  --font-body: var(--font-instrument);
+}
+
+html {
+  color: var(--color-ink);
+  background: var(--color-white);
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--color-vine);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-vine);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
