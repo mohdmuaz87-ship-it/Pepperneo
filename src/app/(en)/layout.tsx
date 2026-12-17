@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { SiteShell } from "@/components/SiteShell";
 import { getBrandName } from "@/lib/facts";
-import "./globals.css";
+import "../globals.css";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -34,7 +33,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default function EnglishRootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -45,9 +44,7 @@ export default function RootLayout({
       className={`${bricolage.variable} ${instrument.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-white font-body text-ink antialiased">
-        <Header lang="en" />
-        <main className="flex-1 pb-20 lg:pb-0">{children}</main>
-        <Footer lang="en" />
+        <SiteShell lang="en">{children}</SiteShell>
       </body>
     </html>
   );
