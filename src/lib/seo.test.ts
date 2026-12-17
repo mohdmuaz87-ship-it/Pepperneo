@@ -37,13 +37,16 @@ describe("getSitemapPages", () => {
   it("omits thank-you and unpublished gated pages", () => {
     const paths = getSitemapPages().map((page) => page.path);
     expect(paths).not.toContain("/thank-you");
-    expect(paths).not.toContain("/sarawak-white-pepper");
-    expect(paths).not.toContain("/privacy");
+    expect(paths).not.toContain("/sarawak-black-pepper");
+    expect(paths).not.toContain("/quality-and-certificates");
     expect(paths).not.toContain("/guides");
     expect(paths).toContain("/");
     expect(paths).toContain("/oem-skincare-malaysia");
     expect(paths).toContain("/request-a-quote");
     expect(paths).toContain("/ms/kilang-oem");
+    expect(paths).toContain("/sarawak-white-pepper");
+    expect(paths).toContain("/privacy");
+    expect(paths).toContain("/terms");
   });
 });
 
@@ -71,8 +74,9 @@ describe("JSON-LD", () => {
     const org = buildOrganizationJsonLd();
     expect(org["@type"]).toBe("Organization");
     expect(org.name).toBe("Pepperneo");
+    expect(org.email).toBe("pepperneo@gmail.com");
+    expect(org.legalName).toContain("working name");
     expect(org).not.toHaveProperty("description");
-    expect(org).not.toHaveProperty("legalName");
     expect(JSON.stringify(org).toLowerCase()).not.toMatch(
       /localbusiness|aggregaterating|review/,
     );

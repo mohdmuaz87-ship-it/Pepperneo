@@ -8,10 +8,11 @@ type CtaLinkProps = {
   sourcePath: string;
   label: string;
   lang?: "en" | "ms";
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "secondaryOnDark" | "primaryOnDark";
   href?: string;
   /** Product slug for analytics when known; otherwise null. */
   product?: string | null;
+  className?: string;
 };
 
 const SAMPLE_LABELS = new Set(["Ask for a sample", "Minta sampel"]);
@@ -23,19 +24,24 @@ export function CtaLink({
   variant = "primary",
   href,
   product = null,
+  className = "",
 }: CtaLinkProps) {
   const target = href ?? quoteHref(sourcePath, lang);
-  const classes =
+  const variantClass =
     variant === "primary"
-      ? "inline-flex items-center justify-center bg-vine px-5 py-3 text-base font-semibold text-white no-underline hover:bg-ink"
-      : "inline-flex items-center justify-center border border-ink px-5 py-3 text-base font-semibold text-ink no-underline hover:bg-mist";
+      ? "btn-primary"
+      : variant === "primaryOnDark"
+        ? "btn-primary-on-dark"
+        : variant === "secondaryOnDark"
+          ? "btn-secondary btn-secondary-on-dark"
+          : "btn-secondary";
 
   const isSampleCta = SAMPLE_LABELS.has(label);
 
   return (
     <Link
       href={target}
-      className={classes}
+      className={`${variantClass} ${className}`}
       onClick={() => {
         if (isSampleCta) {
           trackSampleCtaClick({

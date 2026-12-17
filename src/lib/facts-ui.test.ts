@@ -10,13 +10,13 @@ describe("fillFactTemplate", () => {
 });
 
 describe("gated phase-1 paths with current facts", () => {
-  it("leaves Sarawak, quality, privacy and terms unpublished", () => {
-    expect(isPathPublished("/sarawak-white-pepper")).toBe(false);
+  it("publishes white pepper, privacy and terms; keeps black and quality gated", () => {
+    expect(isPathPublished("/sarawak-white-pepper")).toBe(true);
     expect(isPathPublished("/sarawak-black-pepper")).toBe(false);
     expect(isPathPublished("/quality-and-certificates")).toBe(false);
-    expect(isPathPublished("/privacy")).toBe(false);
-    expect(isPathPublished("/ms/privasi")).toBe(false);
-    expect(isPathPublished("/terms")).toBe(false);
+    expect(isPathPublished("/privacy")).toBe(true);
+    expect(isPathPublished("/ms/privasi")).toBe(true);
+    expect(isPathPublished("/terms")).toBe(true);
   });
 
   it("keeps always-on phase-1 paths published", () => {
@@ -38,7 +38,8 @@ describe("gated phase-1 paths with current facts", () => {
     expect(isPathPublished("/guides/oem-vs-odm")).toBe(false);
   });
 
-  it("assertPagePublished throws the Next notFound sentinel for gated paths", () => {
-    expect(() => assertPagePublished("/sarawak-white-pepper")).toThrow();
+  it("assertPagePublished throws the Next notFound sentinel for still-gated paths", () => {
+    expect(() => assertPagePublished("/sarawak-black-pepper")).toThrow();
+    expect(() => assertPagePublished("/quality-and-certificates")).toThrow();
   });
 });

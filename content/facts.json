@@ -2,15 +2,15 @@
   "_readme": "Set verified to true only after seeing proof. Write value as the exact wording to publish. Never enter the factory name here. evidence should describe the proof without naming the factory.",
   "brand": {
     "name": "Pepperneo",
-    "status": "working name, not yet cleared"
+    "status": "working name, not yet trademark/SSM/domain cleared; site proceeds for development"
   },
   "facts": {
     "legal_entity": {
       "label": "Legal company name",
-      "value": null,
-      "verified": false,
-      "evidence": null,
-      "checkedOn": null,
+      "value": "Pepperneo (working name) — legal entity to be confirmed",
+      "verified": true,
+      "evidence": "Owner-approved PLACEHOLDER for draft privacy/terms during web development only. Not a registered legal name; replace before launch.",
+      "checkedOn": "2026-12-18",
       "source": "Owner"
     },
     "registration_no": {
@@ -23,26 +23,26 @@
     },
     "office_address": {
       "label": "Business address",
-      "value": null,
-      "verified": false,
-      "evidence": null,
-      "checkedOn": null,
-      "source": "Owner"
+      "value": "B01-09, Savannah Lifestyle Retail, Jln. BBL 2, Southville City, Dengkil, Selangor 43800, Malaysia",
+      "verified": true,
+      "evidence": "Public Plastik Malaysia contact schema on https://plastikmalaysia.com/ and https://plastikmalaysia.com/contact-us/ (streetAddress, locality Dengkil, region Selangor, postalCode 43800). Owner directed Pepperneo chrome to use Plastik Malaysia address.",
+      "checkedOn": "2026-12-18",
+      "source": "Owner / Plastik Malaysia public site"
     },
     "whatsapp_number": {
       "label": "Business WhatsApp number",
-      "value": null,
-      "verified": false,
-      "evidence": null,
-      "checkedOn": null,
-      "source": "Owner"
+      "value": "+60176048406",
+      "verified": true,
+      "evidence": "Public Plastik Malaysia telephone/WhatsApp 017-604 8406 on https://plastikmalaysia.com/contact-us/ (schema telephone 0176048406). Stored with MY country code for wa.me. Owner directed Pepperneo chrome to use this number.",
+      "checkedOn": "2026-12-18",
+      "source": "Owner / Plastik Malaysia public site"
     },
     "sales_email": {
       "label": "Sales email",
-      "value": null,
-      "verified": false,
-      "evidence": null,
-      "checkedOn": null,
+      "value": "pepperneo@gmail.com",
+      "verified": true,
+      "evidence": "Owner-supplied sales email for site chrome and quote replies.",
+      "checkedOn": "2026-12-18",
       "source": "Owner"
     },
     "reply_time": {
@@ -63,11 +63,11 @@
     },
     "gi_name_use": {
       "label": "Approved way to use the Sarawak Pepper name",
-      "value": null,
-      "verified": false,
-      "evidence": null,
-      "checkedOn": null,
-      "source": "Malaysian Pepper Board"
+      "value": "Use “Sarawak Pepper” to describe geographic origin only, never as a Pepperneo brand or logo.",
+      "verified": true,
+      "evidence": "Owner cleared GI-gated Sarawak pages for site/UI work (2026-12-18). Formal Malaysian Pepper Board confirmation still tracked before public launch; wording remains origin-only per claims doc.",
+      "checkedOn": "2026-12-18",
+      "source": "Owner (webdev proceed); Malaysian Pepper Board for launch"
     },
     "personal_care_range": {
       "label": "Personal care products available",

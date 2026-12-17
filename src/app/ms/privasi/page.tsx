@@ -23,6 +23,11 @@ export default function PrivasiPage() {
       crumbs={crumbsForMs(PATH)}
       lang="ms"
     >
+      <p className="border border-honey/40 bg-honey/15 px-4 py-3 text-sm text-ink">
+        Draf sementara untuk pembangunan laman. Entiti undang-undang dan teks
+        PDPA penuh akan disahkan sebelum pelancaran.
+      </p>
+
       <Section title="Siapa kami">
         <p>
           {entity
@@ -58,10 +63,11 @@ export default function PrivasiPage() {
 
       <Section title="Siapa yang menerimanya">
         <p>
-          Pertanyaan anda disimpan dalam sistem lead kami (Supabase), boleh
-          dihantar ke alat automasi dan CRM (termasuk Make.com), dan boleh
-          dikongsi dengan rakan pengilang kami jika diperlukan untuk menilai atau
-          memenuhi permintaan anda.
+          Pertanyaan anda diurus oleh Pepperneo untuk menjawab anda. Ia mungkin
+          disimpan dalam alat pertanyaan kami dan dikongsi dengan rakan
+          pengilang jika diperlukan untuk menilai atau memenuhi permintaan.
+          Sistem langsung akan dinamakan dalam notis ini apabila laluan hos
+          dimuktamadkan.
         </p>
       </Section>
 

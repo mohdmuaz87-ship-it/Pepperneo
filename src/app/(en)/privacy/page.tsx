@@ -27,6 +27,11 @@ export default function PrivacyPage() {
       intro="How Pepperneo collects, uses and protects the details you send us."
       crumbs={crumbsFor(PATH)}
     >
+      <p className="border border-honey/40 bg-honey/15 px-4 py-3 text-sm text-ink">
+        Draft placeholder for website development. Legal entity and full PDPA
+        wording will be confirmed before launch.
+      </p>
+
       <Section title="Who we are">
         <p>
           {entity
@@ -62,10 +67,10 @@ export default function PrivacyPage() {
 
       <Section title="Who receives it">
         <p>
-          Your enquiry is stored in our lead system (Supabase), may be sent to
-          our automation and CRM tools (including Make.com), and may be shared
-          with our manufacturing partner when needed to assess or fulfil your
-          request.
+          Your enquiry is handled by Pepperneo to reply to you. It may be stored
+          in our enquiry tools and shared with our manufacturing partner when
+          needed to assess or fulfil your request. We will name the live systems
+          in this notice once the hosting path is final.
         </p>
       </Section>
 

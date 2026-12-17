@@ -24,6 +24,11 @@ export default function TermsPage() {
       intro="Terms for using the Pepperneo website."
       crumbs={crumbsFor(PATH)}
     >
+      <p className="border border-honey/40 bg-honey/15 px-4 py-3 text-sm text-ink">
+        Draft placeholder for website development. Replace with counsel-reviewed
+        terms before launch. Legal entity is not yet confirmed.
+      </p>
+
       <Section title="About these terms">
         <p>
           This website is operated by{" "}
